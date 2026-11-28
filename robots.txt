@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://paylessmoving.netlify.app/sitemap.xml

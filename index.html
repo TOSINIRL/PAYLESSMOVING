@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173c2c">
   <meta name="description"
-    content="Payless Moving & Deliveries helps make local moves, packing, furniture delivery, and junk removal easier across the Greater Toronto Area.">
-  <title>Payless Moving & Deliveries | Moving Made Easier in the GTA</title>
+    content="Payless Moving &amp; Deliveries helps make local moves, packing, furniture delivery, and junk removal easier across the Greater Toronto Area.">
+  <title>Payless Moving &amp; Deliveries | Moving Made Easier in the GTA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -27,9 +27,9 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="Payless Moving & Deliveries home">
+      <a class="brand" href="#home" aria-label="Payless Moving &amp; Deliveries home">
         <span class="brand-mark" aria-hidden="true">P</span>
-        <span class="brand-name">PAYLESS <span>MOVING & DELIVERIES</span></span>
+        <span class="brand-name">PAYLESS <span>MOVING &amp; DELIVERIES</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span>
@@ -69,30 +69,33 @@
           <p class="card-kicker">Let's get you moving</p>
           <h2>Tell us about your move.</h2>
           <p class="card-description">Share a few details and our team will be in touch to learn more.</p>
-          <form name="quote-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <form name="quote-request" method="POST" action="/thank-you.html" data-netlify="true"
+            netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="quote-request">
-            <p class="hidden-field">
-              <label>Don't fill this out if you're human: <input name="bot-field"></label>
+            <p class="hidden-field" aria-hidden="true">
+              <label>Leave this field empty: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
             </p>
-            <label class="sr-only" for="name">Your name</label>
-            <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
-            <label class="sr-only" for="phone">Phone number</label>
-            <input id="phone" name="phone" type="tel" placeholder="Phone number" autocomplete="tel" required>
-            <label class="sr-only" for="email">Email address</label>
-            <input id="email" name="email" type="email" placeholder="Email address" autocomplete="email">
-            <label class="sr-only" for="service">What do you need help with?</label>
+            <label class="field-label" for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <label class="field-label" for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            <label class="field-label" for="email">Email address <span>(optional)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email">
+            <label class="field-label" for="service">What do you need help with?</label>
             <select id="service" name="service" required>
-              <option value="" disabled selected>What do you need help with?</option>
+              <option value="" disabled selected>Choose a service</option>
               <option>Local moving</option>
               <option>Packing</option>
               <option>Furniture delivery</option>
               <option>Junk removal</option>
               <option>More than one service</option>
             </select>
-            <label class="sr-only" for="move-date">When are you moving?</label>
-            <input id="move-date" name="move-date" type="date" aria-label="Preferred moving date">
+            <label class="field-label" for="move-date">When are you moving? <span>(optional)</span></label>
+            <input id="move-date" name="move-date" type="date">
             <button class="button button-full" type="submit">Request my free quote <span
                 aria-hidden="true">→</span></button>
+            <p class="form-consent">By submitting, you agree that we may contact you about your quote. See our
+              <a href="/privacy.html">privacy policy</a>.</p>
             <p class="form-note">Prefer to talk? <a href="tel:+14169864489">Call or text (416) 986-4489</a></p>
             <p class="form-status" role="status" aria-live="polite"></p>
           </form>
@@ -202,7 +205,7 @@
           <h2>Proud to serve the<br>Greater Toronto Area.</h2>
         </div>
         <div class="area-details">
-          <p>From Toronto and the surrounding communities, Payless Moving & Deliveries is here to help make your next
+          <p>From Toronto and the surrounding communities, Payless Moving &amp; Deliveries is here to help make your next
             move easier.</p>
           <p class="area-tags">Toronto <span>·</span> Mississauga <span>·</span> Brampton <span>·</span> Vaughan
             <span>·</span> Markham <span>·</span> and across the GTA
@@ -228,16 +231,16 @@
 
   <footer class="footer">
     <div class="container footer-main">
-      <a class="brand brand-footer" href="#home" aria-label="Payless Moving & Deliveries home">
+      <a class="brand brand-footer" href="#home" aria-label="Payless Moving &amp; Deliveries home">
         <span class="brand-mark" aria-hidden="true">P</span>
-        <span class="brand-name">PAYLESS <span>MOVING & DELIVERIES</span></span>
+        <span class="brand-name">PAYLESS <span>MOVING &amp; DELIVERIES</span></span>
       </a>
       <p>Why pay more when you can Payless?</p>
       <a class="footer-phone" href="tel:+14169864489">Call or text (416) 986-4489 <span aria-hidden="true">↗</span></a>
       <a href="mailto:Taiwo@paylessmoving.ca">Taiwo@paylessmoving.ca</a>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="year"></span> Payless Moving & Deliveries</span>
+      <span>© <span id="year"></span> Payless Moving &amp; Deliveries</span>
       <span>Serving the Greater Toronto Area</span>
     </div>
   </footer>

@@ -32,7 +32,8 @@ button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
 .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-.sr-only, .hidden-field { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.hidden-field { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 .topbar { background: var(--navy-deep); color: #e4e9ee; font-size: 12px; }
 .topbar-inner { min-height: 37px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -87,15 +88,20 @@ h1 em, .promise h2 em { color: #b6e2c2; font-style: normal; }
 .card-kicker { margin-bottom: 7px; color: var(--green-dark); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .quote-card h2 { margin-bottom: 8px; font-size: 23px; letter-spacing: -.045em; line-height: 1.25; }
 .card-description { margin-bottom: 18px; color: var(--muted); font-size: 12px; }
-.quote-card form { display: grid; gap: 10px; }
-.quote-card input, .quote-card select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #e4e7e9; border-radius: 4px; outline: none; background: #fff; color: var(--ink); font-size: 12px; transition: border-color .2s ease, box-shadow .2s ease; }
-.quote-card input:focus, .quote-card select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(50, 134, 83, .14); }
-.quote-card input::placeholder { color: #87919a; }
-.quote-card select:invalid { color: #87919a; }
+.quote-card form { display: grid; gap: 6px; }
+.quote-card input, .quote-card select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #8a968e; border-radius: 4px; outline: none; background: #fff; color: var(--ink); font-size: 16px; transition: border-color .2s ease, box-shadow .2s ease; }
+.quote-card input:focus, .quote-card select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(50, 134, 83, .35); }
+.field-label { margin-top: 4px; color: var(--navy); font-size: 13px; font-weight: 700; }
+.field-label span { color: var(--muted); font-weight: 500; }
+.quote-card select:invalid { color: #5f6b74; }
+.quote-card input[aria-invalid="true"], .quote-card select[aria-invalid="true"] { border-color: #b3261e; }
+.form-consent { margin: 2px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
+.form-consent a { color: var(--navy); font-weight: 700; text-decoration: underline; }
 .button-full { width: 100%; min-height: 46px; gap: 13px; margin-top: 1px; font-size: 12px; }
-.form-note { margin: 1px 0 0; text-align: center; color: var(--muted); font-size: 10px; }
+.form-note { margin: 1px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
 .form-note a { color: var(--navy); font-weight: 700; }
-.form-status { min-height: 0; margin: 0; color: #24744d; font-size: 12px; text-align: center; }
+.form-status { min-height: 0; margin: 0; color: #24744d; font-size: 14px; font-weight: 600; text-align: center; }
+.form-status.is-error { color: #b3261e; }
 .hero-bottom { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-between; padding-top: 15px; padding-bottom: 15px; border-top: 1px solid rgba(255,255,255,.18); color: #d2dbe3; font-size: 10px; }
 .hero-bottom a { color: #fff; }
 .hero-bottom a span { margin-left: 7px; color: #b6e2c2; }
@@ -167,6 +173,14 @@ h1 em, .promise h2 em { color: #b6e2c2; font-style: normal; }
 .footer-phone { font-size: 12px; font-weight: 700; }
 .footer-phone span { padding-left: 7px; color: #b6e2c2; }
 .footer-bottom { min-height: 47px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.12); color: #aab8c5; font-size: 10px; }
+
+.simple-page { min-height: 100vh; padding: 64px 0; background: var(--cream); }
+.simple-page-inner { max-width: 720px; }
+.simple-page h1 { margin: 40px 0 16px; color: var(--navy); font-size: clamp(32px, 5vw, 44px); letter-spacing: -.05em; line-height: 1.15; }
+.simple-page h2 { margin: 32px 0 8px; color: var(--navy); font-size: 22px; letter-spacing: -.03em; }
+.simple-page p, .simple-page li { color: var(--ink); font-size: 16px; }
+.simple-page p a, .simple-page li a { color: var(--green-dark); font-weight: 700; text-decoration: underline; }
+.simple-page .button { margin-top: 16px; }
 
 :focus-visible { outline: 3px solid #78bb8c; outline-offset: 3px; }
 

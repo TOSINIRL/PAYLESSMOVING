@@ -8,11 +8,8 @@
   <meta name="description"
     content="Payless Moving &amp; Deliveries helps make local moves, packing, furniture delivery, and junk removal easier across the Greater Toronto Area.">
   <title>Payless Moving &amp; Deliveries | Moving Made Easier in the GTA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script src="/script.js" defer></script>
 </head>
@@ -46,7 +43,15 @@
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-image" role="img" aria-label="Moving boxes ready for a new home"></div>
+      <picture class="hero-image">
+        <source type="image/webp"
+          srcset="/assets/images/hero-768.webp 768w, /assets/images/hero-1280.webp 1280w, /assets/images/hero-1920.webp 1920w"
+          sizes="100vw">
+        <img src="/assets/images/hero-1280.jpg"
+          srcset="/assets/images/hero-768.jpg 768w, /assets/images/hero-1280.jpg 1280w, /assets/images/hero-1920.jpg 1920w"
+          sizes="100vw" width="1920" height="1440" alt="Moving boxes ready for a new home" fetchpriority="high"
+          decoding="async">
+      </picture>
       <div class="hero-shade"></div>
       <div class="container hero-content">
         <div class="hero-copy">
@@ -153,8 +158,15 @@
 
     <section class="promise section" id="about">
       <div class="container promise-layout">
-        <div class="promise-image" role="img" aria-label="A bright, welcoming home ready for moving day">
-        </div>
+        <picture class="promise-image">
+          <source type="image/webp"
+            srcset="/assets/images/promise-640.webp 640w, /assets/images/promise-1100.webp 1100w"
+            sizes="(max-width: 700px) 100vw, (max-width: 1200px) 45vw, 535px">
+          <img src="/assets/images/promise-1100.jpg"
+            srcset="/assets/images/promise-640.jpg 640w, /assets/images/promise-1100.jpg 1100w"
+            sizes="(max-width: 700px) 100vw, (max-width: 1200px) 45vw, 535px" width="1100" height="748"
+            alt="A bright, welcoming home ready for moving day" loading="lazy" decoding="async">
+        </picture>
         <div class="promise-copy">
           <p class="eyebrow eyebrow-light"><span></span> Moving with a little more care</p>
           <h2>More than a move.<br><em>A fresh beginning.</em></h2>

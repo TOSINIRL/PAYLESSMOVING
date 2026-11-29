@@ -23,16 +23,52 @@ if (menuToggle && navigation) {
 
 const quoteForm = document.querySelector('form[name="quote-request"]');
 const formStatus = document.querySelector(".form-status");
+const moveDate = document.querySelector("#move-date");
+
+if (moveDate) {
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  moveDate.min = today.toISOString().slice(0, 10);
+}
+
+const setStatus = (message, isError = false) => {
+  formStatus.textContent = message;
+  formStatus.classList.toggle("is-error", isError);
+};
 
 if (quoteForm && formStatus) {
-  quoteForm.addEventListener("submit", (event) => {
+  quoteForm.addEventListener("invalid", (event) => event.target.setAttribute("aria-invalid", "true"), true);
+  quoteForm.addEventListener("input", (event) => event.target.removeAttribute("aria-invalid"));
+  quoteForm.addEventListener("change", (event) => event.target.removeAttribute("aria-invalid"));
+  quoteForm.addEventListener("reset", () => {
+    quoteForm.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
+  });
+
+  quoteForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
     if (!quoteForm.checkValidity()) {
-      event.preventDefault();
       quoteForm.reportValidity();
       return;
     }
 
-    formStatus.textContent = "Thanks! Your request is being sent.";
+    const submitButton = quoteForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    setStatus("Sending your request…");
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(quoteForm)).toString(),
+      });
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      quoteForm.reset();
+      setStatus("Thanks! We've received your request and will be in touch soon.");
+    } catch {
+      setStatus("Sorry, something went wrong. Please call or text us at (416) 986-4489.", true);
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 }
 

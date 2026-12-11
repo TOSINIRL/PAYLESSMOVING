@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c2c">
+  <meta name="description"
+    content="Payless Moving &amp; Deliveries helps make local moves, packing, furniture delivery, and junk removal easier across the Greater Toronto Area.">
+  <title>Payless Moving &amp; Deliveries | Moving Made Easier in the GTA</title>
+  <link rel="canonical" href="https://paylessmoving.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Payless Moving &amp; Deliveries">
+  <meta property="og:title" content="Payless Moving &amp; Deliveries | Moving Made Easier in the GTA">
+  <meta property="og:description"
+    content="Local moving, packing, furniture delivery, and junk removal across the Greater Toronto Area. Get a free quote.">
+  <meta property="og:url" content="https://paylessmoving.netlify.app/">
+  <meta property="og:image" content="https://paylessmoving.netlify.app/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moving boxes ready for a new home">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MovingCompany",
+      "name": "Payless Moving & Deliveries",
+      "slogan": "Why pay more when you can Payless?",
+      "url": "https://paylessmoving.netlify.app/",
+      "image": "https://paylessmoving.netlify.app/assets/images/og-image.jpg",
+      "telephone": "+1-416-986-4489",
+      "email": "Taiwo@paylessmoving.ca",
+      "areaServed": [
+        { "@type": "City", "name": "Toronto" },
+        { "@type": "City", "name": "Mississauga" },
+        { "@type": "City", "name": "Brampton" },
+        { "@type": "City", "name": "Vaughan" },
+        { "@type": "City", "name": "Markham" },
+        { "@type": "AdministrativeArea", "name": "Greater Toronto Area" }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Moving services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Local moving" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Packing" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Furniture delivery" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Junk removal" } }
+        ]
+      }
+    }
+  </script>
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
+  <style>
+    .story-carousel-section {
+      background: #f5f8f5;
+      padding: 72px 16px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .story-carousel-section .story-header {
+      margin-bottom: 28px;
+    }
+
+    .story-carousel-section .story-eyebrow {
+      display: inline-block;
+      font-family: "Manrope", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #276e43;
+      background: #eaf4ed;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .story-carousel-section h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      color: #173c2c;
+      margin: 0;
+    }
+
+    .story-carousel-stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      height: 580px;
+      margin: 0 auto;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .story-carousel-track {
+      position: relative;
+      width: 340px;
+      height: 540px;
+      transform-style: preserve-3d;
+    }
+
+    .sc-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: #173c2c;
+      color: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(16, 45, 33, 0.28);
+      border: 1px solid rgba(182, 226, 194, 0.18);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .sc-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .sc-top,
+    .sc-body,
+    .sc-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .sc-card[data-pos="center"] {
+      transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+      opacity: 1;
+      z-index: 5;
+      filter: brightness(1);
+    }
+
+    .sc-card[data-pos="left-1"] {
+      transform: translate3d(-240px, 0, -160px) scale(0.86) rotateY(22deg);
+      opacity: 0.72;
+      z-index: 4;
+      filter: brightness(0.78);
+    }
+
+    .sc-card[data-pos="right-1"] {
+      transform: translate3d(240px, 0, -160px) scale(0.86) rotateY(-22deg);
+      opacity: 0.72;
+      z-index: 4;
+      filter: brightness(0.78);
+    }
+
+    .sc-card[data-pos="left-2"] {
+      transform: translate3d(-410px, 0, -320px) scale(0.72) rotateY(34deg);
+      opacity: 0.35;
+      z-index: 3;
+      filter: brightness(0.6);
+    }
+
+    .sc-card[data-pos="right-2"] {
+      transform: translate3d(410px, 0, -320px) scale(0.72) rotateY(-34deg);
+      opacity: 0.35;
+      z-index: 3;
+      filter: brightness(0.6);
+    }
+
+    .sc-card[data-pos="hidden"] {
+      transform: translate3d(0, 0, -450px) scale(0.6);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .sc-top {
+      padding: 12px 14px 18px;
+      background: linear-gradient(180deg, rgba(10, 24, 18, 0.88) 0%, rgba(10, 24, 18, 0) 100%);
+    }
+
+    .sc-progress-row {
+      display: grid;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .sc-progress-track {
+      height: 2.5px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .sc-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 999px;
+    }
+
+    .sc-progress-track.done .sc-progress-fill {
+      width: 100%;
+    }
+
+    .sc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sc-author {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .sc-avatar {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #328653;
+      border: 1.5px solid #b6e2c2;
+      display: grid;
+      place-items: center;
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      color: #ffffff;
+    }
+
+    .sc-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .sc-time {
+      font-weight: 500;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .sc-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sc-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    .sc-icon-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 13px;
+      opacity: 0.9;
+      line-height: 1;
+    }
+
+    .sc-icon-btn:hover {
+      opacity: 1;
+    }
+
+    .sc-body {
+      flex: 1;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .sc-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #b6e2c2;
+    }
+
+    .sc-headline {
+      font-family: "Manrope", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .sc-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #e6f2e9;
+      margin: 0;
+    }
+
+    .sc-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sc-stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(182, 226, 194, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .sc-stat-val {
+      font-family: "Manrope", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: #b6e2c2;
+    }
+
+    .sc-stat-lbl {
+      font-size: 11px;
+      color: #cbd4dc;
+    }
+
+    .sc-bottom {
+      padding: 16px 18px 18px;
+      background: linear-gradient(0deg, rgba(16, 45, 33, 0.96) 0%, rgba(16, 45, 33, 0) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sc-tap {
+      font-family: "Manrope", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b6e2c2;
+    }
+
+    .sc-cta {
+      background: #328653;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .sc-cta:hover {
+      background: #276e43;
+    }
+
+    .sc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .sc-pill {
+      font-family: "Manrope", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #e1e9e3;
+      background: #ffffff;
+      color: #65766b;
+      cursor: pointer;
+    }
+
+    .sc-pill.active {
+      background: #173c2c;
+      color: #b6e2c2;
+      border-color: #173c2c;
+    }
+
+    @media (max-width: 640px) {
+      .story-carousel-stage {
+        height: 520px;
+      }
+
+      .story-carousel-track {
+        width: 300px;
+        height: 490px;
+      }
+
+      .sc-card[data-pos="left-1"] {
+        transform: translate3d(-130px, 0, -140px) scale(0.84) rotateY(18deg);
+      }
+
+      .sc-card[data-pos="right-1"] {
+        transform: translate3d(130px, 0, -140px) scale(0.84) rotateY(-18deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p>Moving across the Greater Toronto Area</p>
+      <a href="tel:+14169864489">Call or text <strong>(416)-986-4489</strong></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Payless Moving &amp; Deliveries home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-name">PAYLESS MOVING &amp; DELIVERIES</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#about">Why Payless Moving &amp; Deliveries</a>
+        <a href="#how-it-works">How it works</a>
+        <a class="button button-small" href="#quote">Get a free quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="truck-animation" aria-hidden="true">
+    <svg class="truck-illustration" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="282" cy="194" rx="208" ry="7" fill="#173c2c" opacity=".12" />
+      <g class="truck-body">
+        <rect x="24" y="24" width="340" height="138" rx="5" fill="#fff" stroke="#cad8ce" stroke-width="2" />
+        <path d="M35 35h318v116H35z" fill="#fbfdfb" />
+        <image href="/assets/images/payless-logo.jpeg" x="12" y="10" width="416" height="168" preserveAspectRatio="xMidYMid meet" class="truck-box-logo" />
+        
+        <path d="M364 74h54c12 0 20 5 27 15l28 45 12 5v23H364z" fill="#fff" stroke="#173c2c"
+          stroke-linejoin="round" stroke-width="3" />
+        <path d="M378 85h39v39h-39z" fill="#cfe1d4" stroke="#173c2c" stroke-width="2" />
+        <path d="M425 85h-3v39h45l-20-34c-4-4-10-5-22-5z" fill="#b8d1c0" stroke="#173c2c"
+          stroke-linejoin="round" stroke-width="2" />
+        
+        <path d="M375 162h-14m121 0h14" stroke="#173c2c" stroke-linecap="round" stroke-width="4" />
+        
+        <rect x="20" y="144" width="8" height="17" rx="2" fill="#d76c55" />
+      </g>
+      <path d="M24 161h77m50 0h263" stroke="#173c2c" stroke-linecap="round" stroke-width="5" />
+      <g class="truck-wheel">
+        <circle cx="126" cy="165" r="29" fill="#24332b" />
+        <circle cx="126" cy="165" r="17" fill="#dbe4dd" />
+        <path d="M126 149v32m-16-16h32m-27-11 22 22m-22 0 22-22" stroke="#718278" stroke-width="3" />
+        <circle cx="126" cy="165" r="6" fill="#328653" />
+      </g>
+      <g class="truck-wheel">
+        <circle cx="439" cy="165" r="29" fill="#24332b" />
+        <circle cx="439" cy="165" r="17" fill="#dbe4dd" />
+        <path d="M439 149v32m-16-16h32m-27-11 22 22m-22 0 22-22" stroke="#718278" stroke-width="3" />
+        <circle cx="439" cy="165" r="6" fill="#328653" />
+      </g>
+    </svg>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <picture class="hero-image">
+        <source type="image/webp"
+          srcset="/assets/images/hero-768.webp 768w, /assets/images/hero-1280.webp 1280w, /assets/images/hero-1920.webp 1920w"
+          sizes="100vw">
+        <img src="/assets/images/hero-1280.jpg"
+          srcset="/assets/images/hero-768.jpg 768w, /assets/images/hero-1280.jpg 1280w, /assets/images/hero-1920.jpg 1920w"
+          sizes="100vw" width="1920" height="1440" alt="Moving boxes ready for a new home" fetchpriority="high"
+          decoding="async">
+      </picture>
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light">Why pay more when you can Payless?</p>
+          <h1>Reliable, affordable<br><em>moving &amp; deliveries.</em></h1>
+          <p class="hero-description">Payless Moving &amp; Deliveries makes local moves, packing, furniture delivery,
+            and junk removal easy and budget-friendly across the GTA.</p>
+          <div class="hero-actions">
+            <a class="button" href="#quote">Get your free quote <span aria-hidden="true">→</span></a>
+            <a class="phone-link" href="tel:+14169864489"><span class="phone-icon"
+                aria-hidden="true">☎</span><span><small>Call or text us</small><strong>(416)
+                  986-4489</strong></span></a>
+          </div>
+          <div class="hero-notes">
+            <span><b aria-hidden="true">✓</b> Serving the GTA</span>
+            <span><b aria-hidden="true">✓</b> Friendly, dependable help</span>
+          </div>
+        </div>
+        <aside class="quote-card" id="quote">
+          <p class="card-kicker">Let's get you moving</p>
+          <h2>Tell us about your move.</h2>
+          <p class="card-description">Share a few details and our team will be in touch to learn more.</p>
+          <form name="quote-request" method="POST" action="/thank-you.html" data-netlify="true"
+            netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="quote-request">
+            <p class="hidden-field" aria-hidden="true">
+              <label>Leave this field empty: <input type="text" name="bot-field" tabindex="-1"
+                  autocomplete="off"></label>
+            </p>
+            <label class="field-label" for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <label class="field-label" for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            <label class="field-label" for="email">Email address <span>(optional)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email">
+            <label class="field-label" for="service" id="service-label">What do you need help with?</label>
+            <div class="service-select">
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Choose a service</option>
+                <option>Local moving</option>
+                <option>Packing</option>
+                <option>Furniture delivery</option>
+                <option>Junk removal</option>
+                <option>More than one service</option>
+              </select>
+            </div>
+            <label class="field-label" for="move-date">When are you moving?</label>
+            <input id="move-date" name="move-date" type="date" required>
+            <button class="button button-full" type="submit">Request my free quote <span
+                aria-hidden="true">→</span></button>
+            <p class="form-consent">By submitting, you agree that we may contact you about your quote. See our
+              <a href="/privacy.html">privacy policy</a>.
+            </p>
+            <p class="form-note">Prefer to talk? <a href="tel:+14169864489">Call or text (416) 986-4489</a></p>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </aside>
+      </div>
+      <div class="hero-bottom container">
+        <span>Good moves start with good people.</span>
+        <a href="#services">Explore our services <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">How we can help</p>
+            <h2>Moving day has a lot<br>of moving parts.</h2>
+          </div>
+          <p class="section-intro">We bring the helping hands and practical support to get you from “where do we start?”
+            to “we’re home.”</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <div class="service-icon" aria-hidden="true">↗</div>
+            <h3>Local moving</h3>
+            <p>Careful, dependable help to move your home or belongings across the GTA.</p>
+            <a href="#quote" aria-label="Get a local moving quote">Get a quote <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <div class="service-icon" aria-hidden="true">▧</div>
+            <h3>Packing</h3>
+            <p>Get a hand preparing your things for the trip, so you can focus on the next step.</p>
+            <a href="#quote" aria-label="Get a packing quote">Get a quote <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <div class="service-icon" aria-hidden="true">⌂</div>
+            <h3>Furniture delivery</h3>
+            <p>Need a larger item brought home? Let us help with the delivery and heavy lifting.</p>
+            <a href="#quote" aria-label="Get a furniture delivery quote">Get a quote <span
+                aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <div class="service-icon" aria-hidden="true">✦</div>
+            <h3>Junk removal</h3>
+            <p>Clear out the things you no longer need and make room for what comes next.</p>
+            <a href="#quote" aria-label="Get a junk removal quote">Get a quote <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise section" id="about">
+      <div class="container promise-layout">
+        <picture class="promise-image">
+          <source type="image/webp"
+            srcset="/assets/images/promise-640.webp 640w, /assets/images/promise-1100.webp 1100w"
+            sizes="(max-width: 700px) 100vw, (max-width: 1200px) 45vw, 535px">
+          <img src="/assets/images/promise-1100.jpg"
+            srcset="/assets/images/promise-640.jpg 640w, /assets/images/promise-1100.jpg 1100w"
+            sizes="(max-width: 700px) 100vw, (max-width: 1200px) 45vw, 535px" width="1100" height="748"
+            alt="A bright, welcoming home ready for moving day" loading="lazy" decoding="async">
+        </picture>
+        <div class="promise-copy">
+          <p class="eyebrow eyebrow-light">Moving with a little more care</p>
+          <h2>More than a move.<br><em>A fresh beginning.</em></h2>
+          <p>Moving can be a big change. Our goal is to make the practical parts feel simpler, with helpful service and
+            clear communication from the first conversation.</p>
+          <ul class="check-list">
+            <li><span>✓</span> One team for moving-day essentials</li>
+            <li><span>✓</span> Local service throughout the GTA</li>
+            <li><span>✓</span> A quote tailored to your needs</li>
+          </ul>
+          <a class="text-link text-link-light" href="#quote">Let's plan your move <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading section-heading-centered">
+          <div>
+            <p class="eyebrow">A simpler way to move</p>
+            <h2>Three steps. One less<br>thing to worry about.</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">01</span>
+            <h3>Tell us what you need</h3>
+            <p>Call, text, or send a quote request with a few details about your move.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <h3>Get your quote</h3>
+            <p>We'll connect with you to understand the job and discuss the next steps.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <h3>Let's get moving</h3>
+            <p>Get ready for your next chapter while we help with the moving-day details.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-area">
+      <div class="container area-inner">
+        <div>
+          <p class="eyebrow eyebrow-light">Close to home</p>
+          <h2>Proud to serve the<br>Greater Toronto Area.</h2>
+        </div>
+        <div class="area-details">
+          <p>From Toronto and the surrounding communities, Payless Moving &amp; Deliveries is here to help make your
+            next
+            move easier.</p>
+          <p class="area-tags">Toronto <span>·</span> Mississauga <span>·</span> Brampton <span>·</span> Vaughan
+            <span>·</span> Markham <span>·</span> and across the GTA
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="story-carousel-section" id="stories">
+      <div class="story-header">
+        <span class="story-eyebrow">Live Moving Stories</span>
+        <h2>Recent Moves &amp; Updates</h2>
+      </div>
+      <div class="story-carousel-stage" id="storyCarouselStage">
+        <div class="story-carousel-track" id="storyCarouselTrack"></div>
+      </div>
+      <div class="sc-pills" id="storyCarouselPills"></div>
+
+      <script>
+        (function () {
+          // Optional: paste a Behold.so / third-party JSON feed URL here, or leave empty to use the Netlify Function
+          const CUSTOM_FEED_URL = "";
+          const FEED_ENDPOINT = CUSTOM_FEED_URL || "/.netlify/functions/instagram-stories";
+
+          let STORY_DATA = [
+            {
+              code: "LIVE",
+              handle: "payless_moving",
+              badge: "Instagram",
+              tag: "@payless_moving",
+              headline: "Live Stories",
+              desc: "New Instagram stories from @payless_moving appear here automatically as they're posted.",
+              stats: [],
+              permalink: "https://www.instagram.com/payless_moving/",
+              cta: "Follow on IG"
+            }
+          ];
+          const DURATION_MS = 4500;
+          let activeIndex = 0;
+          let startTime = performance.now();
+          let isPaused = false;
+          const track = document.getElementById("storyCarouselTrack");
+          const pills = document.getElementById("storyCarouselPills");
+          const stage = document.getElementById("storyCarouselStage");
+
+          function render() {
+            track.innerHTML = "";
+            pills.innerHTML = "";
+            STORY_DATA.forEach((story, idx) => {
+              const card = document.createElement("article");
+              card.className = "sc-card";
+              card.dataset.index = idx;
+              const bars = STORY_DATA.map((_, pIdx) => `<div class="sc-progress-track ${pIdx < idx ? "done" : ""}"><div class="sc-progress-fill"></div></div>`).join("");
+              const mediaHtml = story.mediaUrl
+                ? (story.mediaType === "VIDEO"
+                  ? `<video class="sc-media" src="${story.mediaUrl}" autoplay muted loop playsinline></video>`
+                  : `<img class="sc-media" src="${story.mediaUrl}" alt="Instagram story from ${story.handle}" loading="lazy">`)
+                : "";
+              const bodyHtml = story.mediaUrl
+                ? `<div class="sc-body"></div>`
+                : `<div class="sc-body">
+                    <span class="sc-tag">${story.tag || ""}</span>
+                    <h3 class="sc-headline">${story.headline || ""}</h3>
+                    <p class="sc-desc">${story.desc || ""}</p>
+                    <div class="sc-stats">${(story.stats || []).map(s => `<div class="sc-stat-box"><div class="sc-stat-val">${s.val}</div><div class="sc-stat-lbl">${s.lbl}</div></div>`).join("")}</div>
+                  </div>`;
+              const ctaHref = story.permalink || "#quote";
+              const ctaTarget = story.permalink ? 'target="_blank" rel="noopener"' : "";
+
+              card.innerHTML = `
+                ${mediaHtml}
+                <div class="sc-top">
+                  <div class="sc-progress-row" style="grid-template-columns: repeat(${STORY_DATA.length}, 1fr)">${bars}</div>
+                  <div class="sc-meta">
+                    <div class="sc-author">
+                      <div class="sc-avatar">P</div>
+                      <div>
+                        <div class="sc-name-row"><span>${story.handle}</span><span class="sc-time">${story.badge}</span></div>
+                        <div class="sc-sub">♫ Payless Moving &amp; Deliveries · Greater Toronto Area</div>
+                      </div>
+                    </div>
+                    <div class="sc-controls" onclick="event.stopPropagation()">
+                      <button type="button" class="sc-icon-btn sc-pause-btn" aria-label="Pause or play">${isPaused ? "▶" : "❚❚"}</button>
+                      <span style="font-size:15px;letter-spacing:1px;opacity:0.85;">•••</span>
+                    </div>
+                  </div>
+                </div>
+                ${bodyHtml}
+                <div class="sc-bottom">
+                  <span class="sc-tap">Tap left / right</span>
+                  <a href="${ctaHref}" ${ctaTarget} class="sc-cta" onclick="event.stopPropagation()">${story.cta || "See Post"} &rsaquo;</a>
+                </div>`;
+              const pauseBtn = card.querySelector(".sc-pause-btn");
+              if (pauseBtn) {
+                pauseBtn.addEventListener("click", () => {
+                  isPaused = !isPaused;
+                  if (!isPaused) startTime = performance.now();
+                  track.querySelectorAll(".sc-pause-btn").forEach(b => { b.textContent = isPaused ? "▶" : "❚❚"; });
+                });
+              }
+              card.addEventListener("click", (e) => {
+                if (idx !== activeIndex) {
+                  goTo(idx);
+                  return;
+                }
+                const rect = card.getBoundingClientRect();
+                const isLeft = (e.clientX - rect.left) < rect.width * 0.3;
+                const nextIdx = isLeft
+                  ? (activeIndex - 1 + STORY_DATA.length) % STORY_DATA.length
+                  : (activeIndex + 1) % STORY_DATA.length;
+                goTo(nextIdx);
+              });
+              track.appendChild(card);
+
+              const pill = document.createElement("button");
+              pill.type = "button";
+              pill.className = "sc-pill";
+              pill.textContent = story.code;
+              pill.addEventListener("click", () => goTo(idx));
+              pills.appendChild(pill);
+            });
+            updatePositions();
+          }
+
+          async function loadLiveStories() {
+            try {
+              const res = await fetch(FEED_ENDPOINT);
+              if (!res.ok) return;
+              const data = await res.json();
+              const items = Array.isArray(data) ? data : data.stories;
+              if (Array.isArray(items) && items.length > 0) {
+                STORY_DATA = items;
+                activeIndex = 0;
+                startTime = performance.now();
+                render();
+              }
+            } catch (_) {
+              // Keep fallback stories if feed isn't configured yet
+            }
+          }
+
+          function updatePositions() {
+            const total = STORY_DATA.length;
+            track.querySelectorAll(".sc-card").forEach((card, idx) => {
+              let diff = (idx - activeIndex + total) % total;
+              if (diff > total / 2) diff -= total;
+              card.dataset.pos = diff === 0 ? "center" : diff === -1 ? "left-1" : diff === 1 ? "right-1" : diff === -2 ? "left-2" : diff === 2 ? "right-2" : "hidden";
+            });
+            pills.querySelectorAll(".sc-pill").forEach((btn, idx) => btn.classList.toggle("active", idx === activeIndex));
+          }
+
+          function goTo(index) {
+            activeIndex = index;
+            startTime = performance.now();
+            updatePositions();
+          }
+
+          function tick(now) {
+            if (!isPaused) {
+              const elapsed = now - startTime;
+              const pct = Math.min((elapsed / DURATION_MS) * 100, 100);
+              const activeCard = track.querySelector(`.sc-card[data-index="${activeIndex}"]`);
+              if (activeCard) {
+                activeCard.querySelectorAll(".sc-progress-fill").forEach((fill, segIdx) => {
+                  fill.style.width = segIdx < activeIndex ? "100%" : segIdx === activeIndex ? `${pct}%` : "0%";
+                });
+              }
+              if (elapsed >= DURATION_MS) goTo((activeIndex + 1) % STORY_DATA.length);
+            }
+            requestAnimationFrame(tick);
+          }
+
+          stage.addEventListener("mouseenter", () => { isPaused = true; });
+          stage.addEventListener("mouseleave", () => { isPaused = false; startTime = performance.now(); });
+          render();
+          loadLiveStories();
+          requestAnimationFrame(tick);
+        })();
+      </script>
+    </section>
+
+    <section class="final-cta section">
+      <div class="container final-cta-inner">
+        <div>
+          <p class="eyebrow">Your next chapter is waiting</p>
+          <h2>Let's make your move<br>feel like a good one.</h2>
+        </div>
+        <div class="final-cta-actions">
+          <a class="button" href="#quote">Get a free quote <span aria-hidden="true">→</span></a>
+          <a class="final-phone" href="tel:+14169864489">(416) 986-4489</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-main">
+      <a class="brand brand-footer" href="#home" aria-label="Payless Moving &amp; Deliveries home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-name">PAYLESS MOVING &amp; DELIVERIES</span>
+      </a>
+      <p>Why pay more when you can Payless?</p>
+      <a class="footer-phone" href="tel:+14169864489">Call or text (416) 986-4489 <span aria-hidden="true">↗</span></a>
+      <a class="footer-social" href="https://www.instagram.com/payless_moving/" aria-label="Follow us on Instagram">
+        <span aria-hidden="true">📷</span>
+        Follow us on Instagram
+      </a>
+      <a href="mailto:Taiwo@paylessmoving.ca">Taiwo@paylessmoving.ca</a>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Payless Moving &amp; Deliveries</span>
+      <span>Serving the Greater Toronto Area · <a href="/privacy.html">Privacy policy</a></span>
+    </div>
+  </footer>
+</body>
+
+</html>

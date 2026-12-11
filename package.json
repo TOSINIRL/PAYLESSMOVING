@@ -1,0 +1,8 @@
+{
+  "name": "payless-moving-deliveries",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "printf '\\nOpen http://localhost:8080\\n\\n' && python3 -m http.server 8080"
+  }
+}
